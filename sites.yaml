@@ -1,0 +1,24 @@
+# Sites to monitor. Each check runs every 30 minutes on GitHub Actions.
+#
+#   name            - label shown on the status page (must be unique)
+#   url             - page to check
+#   expect_status   - (optional) expected HTTP status, default 200
+#   keyword         - (optional) text that must appear on the page
+#   max_latency_ms  - (optional) slower responses are marked "degraded", default 3000
+
+title: "Gabriel Teixeira · Service Status"
+public_url: "https://teixeira1221.github.io/uptime-pulse"
+
+sites:
+  - name: "Portfolio"
+    url: "https://teixeira1221.github.io/developer-portfolio/"
+    keyword: "Gabriel"
+
+  - name: "University of Algarve"
+    url: "https://www.ualg.pt/"
+
+  - name: "GitHub profile"
+    url: "https://github.com/Teixeira1221"
+
+  - name: "GitHub API"
+    url: "https://api.github.com/zen"
