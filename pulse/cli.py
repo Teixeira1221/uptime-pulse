@@ -52,7 +52,7 @@ def cmd_run(args) -> int:
         if cfg.get("public_url")
         else None
     )
-    hist = history.load(args.history, remote)
+    hist = {} if args.fresh else history.load(args.history, remote)
 
     results = asyncio.run(check_all(cfg["sites"], check_ssl=not args.no_ssl))
     _print(results)
@@ -104,6 +104,7 @@ def main(argv: list[str] | None = None) -> int:
                 "--out", default="public", help="Output folder for the status page"
             )
             p.add_argument("--no-alerts", action="store_true")
+            p.add_argument("--fresh", action="store_true", help="Start a new history (ignore the published one)")
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")

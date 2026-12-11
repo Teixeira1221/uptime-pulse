@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/30 * * * *"   # every 30 minutes
   workflow_dispatch:
+    inputs:
+      fresh:
+        description: "Start a new history"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["sites.yaml", "pulse/**"]
@@ -37,7 +42,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python -m pulse run -c sites.yaml --out public
+        run: python -m pulse run -c sites.yaml --out public ${{ inputs.fresh && '--fresh' || '' }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
